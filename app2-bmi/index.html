@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實用工具：BMI 計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-emerald-50 min-h-screen flex flex-col items-center justify-center p-4">
+    <a href="../index.html" class="absolute top-6 left-6 bg-white shadow px-4 py-2 rounded-lg text-slate-600 hover:text-emerald-600 transition font-medium">← 返回總覽首頁</a>
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full">
+        <h1 class="text-2xl font-bold text-center text-slate-800 mb-6">⚖️ BMI 健康計算機</h1>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">身高 (公分)</label>
+                <input type="number" id="height" placeholder="例如：175" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">體重 (公斤)</label>
+                <input type="number" id="weight" placeholder="例如：65" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <button id="calcBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition">計算 BMI</button>
+        </div>
+        <div id="result" class="mt-6 text-center text-lg font-bold text-slate-700 hidden">
+            你的 BMI 是：<span id="bmiValue" class="text-emerald-600 text-2xl">0</span><br>
+            評語：<span id="bmiText" class="text-slate-900">正常</span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', () => {
+            const h = parseFloat(document.getElementById('height').value) / 100;
+            const w = parseFloat(document.getElementById('weight').value);
+            
+            if (!h || !w) { alert('請輸入完整的身高與體重！'); return; }
+            
+            const bmi = (w / (h * h)).toFixed(1);
+            let text = '';
+            if (bmi < 18.5) text = '體重過輕 🦴';
+            else if (bmi < 24) text = '健康體態 👍';
+            else text = '體重過重 🍎';
+
+            document.getElementById('bmiValue').innerText = bmi;
+            document.getElementById('bmiText').innerText = text;
+            document.getElementById('result').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實用工具：倒數計時器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col items-center justify-center p-4">
+    <a href="../index.html" class="absolute top-6 left-6 bg-white shadow md px-4 py-2 rounded-lg text-slate-600 hover:text-blue-600 transition font-medium">← 返回總覽首頁</a>
+    
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full text-center">
+        <h1 class="text-2xl font-bold text-slate-800 mb-6">⏱️ 專注倒數計時器</h1>
+        <div id="timerDisplay" class="text-6xl font-mono font-bold text-blue-600 my-6">01:00</div>
+        <button id="startBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg shadow-blue-200">開始倒數</button>
+    </div>
+
+    <script>
+        let timeLeft = 60; // 倒數 60 秒
+        let timerId = null;
+        const display = document.getElementById('timerDisplay');
+        const button = document.getElementById('startBtn');
+
+        button.addEventListener('click', () => {
+            if (timerId !== null) return; // 防止重複點擊
+            button.innerText = "倒數中...";
+            button.classList.add('opacity-50');
+            
+            timerId = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                let secs = (timeLeft % 60).toString().padStart(2, '0');
+                display.innerText = `${mins}:${secs}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    alert('時間到！');
+                    timeLeft = 60;
+                    display.innerText = "01:00";
+                    button.innerText = "開始倒數";
+                    button.classList.remove('opacity-50');
+                    timerId = null;
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
